@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Gallery - MK Stationary{% endblock %}
+{% block content %}
+<section class="inner-page">
+    <div class="container">
+        <span class="eyebrow">Our shop</span>
+        <h1>Shop Gallery</h1>
+        <p>Real shop photographs can be added by the administrator once available.</p>
+        <div class="gallery-grid" id="shopGallery">
+            <button class="gallery-photo" type="button" data-full="{{ url_for('static', filename='images/gallery/01-shop-exterior.jpg') }}">
+                <img src="{{ url_for('static', filename='images/gallery/01-shop-exterior.jpg') }}" alt="MK Stationary shop exterior">
+                <span>Shop Exterior</span>
+            </button>
+            <button class="gallery-photo" type="button" data-full="{{ url_for('static', filename='images/gallery/02-shop-exterior.jpg') }}">
+                <img src="{{ url_for('static', filename='images/gallery/02-shop-exterior.jpg') }}" alt="MK Stationary shop exterior and signage">
+                <span>Shop Exterior</span>
+            </button>
+            <button class="gallery-photo" type="button" data-full="{{ url_for('static', filename='images/gallery/03-products.jpg') }}">
+                <img src="{{ url_for('static', filename='images/gallery/03-products.jpg') }}" alt="Stationery products at MK Stationary">
+                <span>Stationery Collection</span>
+            </button>
+            <button class="gallery-photo" type="button" data-full="{{ url_for('static', filename='images/gallery/04-bookshelves.jpg') }}">
+                <img src="{{ url_for('static', filename='images/gallery/04-bookshelves.jpg') }}" alt="MK Stationary shelves">
+                <span>Shop Interior</span>
+            </button>
+            <button class="gallery-photo" type="button" data-full="{{ url_for('static', filename='images/gallery/05-printer.jpg') }}">
+                <img src="{{ url_for('static', filename='images/gallery/05-printer.jpg') }}" alt="Samsung printer used for printing and photocopy">
+                <span>Printing Setup</span>
+            </button>
+            <button class="gallery-photo" type="button" data-full="{{ url_for('static', filename='images/gallery/06-printer.jpg') }}">
+                <img src="{{ url_for('static', filename='images/gallery/06-printer.jpg') }}" alt="Printer and printing setup">
+                <span>Printing Setup</span>
+            </button>
+            <button class="gallery-photo" type="button" data-full="{{ url_for('static', filename='images/gallery/07-print-promo.jpg') }}">
+                <img src="{{ url_for('static', filename='images/gallery/07-print-promo.jpg') }}" alt="MK Stationary printing and photocopy promotional banner">
+                <span>Printing Promotion</span>
+            </button>
+            <button class="gallery-photo" type="button" data-full="{{ url_for('static', filename='images/gallery/08-stationery-promo.jpg') }}">
+                <img src="{{ url_for('static', filename='images/gallery/08-stationery-promo.jpg') }}" alt="MK Stationary promotional banner">
+                <span>Promotional Banner</span>
+            </button>
+        </div>
+        <dialog class="gallery-modal" id="galleryModal">
+            <button type="button" class="gallery-close" aria-label="Close image preview"><i class="fa-solid fa-xmark"></i></button>
+            <img src="" alt="Full-screen shop photograph">
+        </dialog>
+    </div>
+</section>
+{% endblock %}

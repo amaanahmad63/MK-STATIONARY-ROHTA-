@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1456D9">
+    <title>{% block title %}MK Stationary{% endblock %}</title>
+    <meta name="description" content="Affordable stationery, printing, photocopy and online digital services in Rohta, Meerut.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='royalblue20261203') }}">
+</head>
+<body>
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <div class="topbar-contact">
+                <a href="https://maps.google.com/?q=Badam+Road,+Rohta,+Meerut,+Uttar+Pradesh,+India" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-location-dot"></i> Badam Road, Rohta, Meerut
+                </a>
+                <a href="tel:+916397154914"><i class="fa-solid fa-phone"></i> 6397154914</a>
+            </div>
+            <div class="topbar-hours"><i class="fa-regular fa-clock"></i> Open — Please call for today's timings</div>
+        </div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+        <nav class="container navbar" aria-label="Primary navigation">
+            <a class="brand" href="{{ url_for('home') }}" aria-label="MK Stationary home">
+                <span class="brand-mark">MK</span>
+                <span class="brand-copy"><strong>MK STATIONARY</strong><small>Printing &amp; Digital Services</small></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <a class="{% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+                <a class="{% if request.endpoint == 'shop' %}active{% endif %}" href="{{ url_for('shop') }}">Shop</a>
+                <a class="{% if request.endpoint == 'printing' %}active{% endif %}" href="{{ url_for('printing') }}">Printing</a>
+                <a class="{% if request.endpoint == 'services' %}active{% endif %}" href="{{ url_for('services') }}">Online Services</a>
+                <a class="{% if request.endpoint == 'gallery' %}active{% endif %}" href="{{ url_for('gallery') }}">Gallery</a>
+                <a class="{% if request.endpoint == 'location' %}active{% endif %}" href="{{ url_for('location') }}">Location</a>
+                <a class="{% if request.endpoint == 'contact' %}active{% endif %}" href="{{ url_for('contact') }}">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a class="icon-button" href="{{ url_for('shop') }}" aria-label="Search products"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a class="icon-button cart-button" href="{{ url_for('shop') }}" aria-label="Shopping cart"><i class="fa-solid fa-bag-shopping"></i><span>0</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a class="brand brand-footer" href="{{ url_for('home') }}">
+                    <span class="brand-mark">MK</span>
+                    <span class="brand-copy"><strong>MK STATIONARY</strong><small>Stationery &amp; Digital Services</small></span>
+                </a>
+                <p>Affordable stationery, lowest photocopy prices in Rohta and reliable digital services.</p>
+            </div>
+            <div>
+                <h3>Quick links</h3>
+                <a href="{{ url_for('shop') }}">Shop</a>
+                <a href="{{ url_for('printing') }}">Printing Services</a>
+                <a href="{{ url_for('services') }}">Online Services</a>
+                <a href="{{ url_for('gallery') }}">Shop Gallery</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Badam Road, Rohta, Meerut, UP</p>
+                <p><i class="fa-solid fa-phone"></i> <a href="tel:+916397154914">6397154914</a></p>
+                <p><i class="fa-brands fa-whatsapp"></i> <a href="tel:+918791565014">8791565014</a></p>
+            </div>
+            <div>
+                <h3>Visit us</h3>
+                <a class="footer-directions" href="https://maps.google.com/?q=Badam+Road,+Rohta,+Meerut,+Uttar+Pradesh,+India" target="_blank" rel="noopener">
+                    Get directions <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; <span id="year"></span> MK STATIONARY. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <a class="whatsapp-float" id="whatsappFloat" href="https://wa.me/916397154914?text=Hello%20MK%20Stationary%21%20I%20visited%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20products%20and%20services." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Chat with us</span>
+    </a>
+
+    <script src="{{ url_for('static', filename='js/main.js', v='20261203') }}" defer></script>
+</body>
+</html>
