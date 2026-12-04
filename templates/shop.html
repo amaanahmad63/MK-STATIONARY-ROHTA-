@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Shop - MK Stationary{% endblock %}
+{% block content %}
+<section class="inner-page">
+    <div class="container">
+        <span class="eyebrow">Browse products</span>
+        <h1>Stationery Shop</h1>
+        <p>Our in-store collection includes stationery for school, office and everyday use. Contact us to check current availability.</p>
+        <div class="empty-state">
+            <i class="fa-solid fa-box-open"></i>
+            <h2>Online catalogue coming soon</h2>
+            <p>Our online inventory is not active yet. Ask us about products available in store.</p>
+            <a class="button button-primary" href="{{ url_for('contact') }}">Ask about a product</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

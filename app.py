@@ -1,6 +1,9 @@
 import os
 
+from dotenv import load_dotenv
 from flask import Flask, render_template
+
+load_dotenv()
 
 
 def create_app():

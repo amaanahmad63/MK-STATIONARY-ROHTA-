@@ -1,37 +1,78 @@
-# MK STATIONARY
+# MK Stationary
 
-Flask-based e-commerce and business-management platform for MK STATIONARY.
+A Flask website for MK Stationary. It serves the homepage, shop information, printing and online-service details, gallery, location, and contact pages.
 
-## Phase 1
+## Project audit
 
-The premium responsive homepage and primary public routes are implemented.
+- **Backend and rendering:** Python 3.13, Flask, Jinja templates.
+- **Frontend:** HTML, CSS, and vanilla JavaScript served from `templates/` and `static/`.
+- **Database:** No database client, schema, migrations, or database-backed inventory is implemented. The shop page is an informational placeholder; online inventory and checkout are not active. No database credentials are required to run the current site.
+- **API:** No business API endpoints. `GET /health` is provided for hosting health checks.
+- **Deployment:** Render is the recommended host for this Flask WSGI app. Vercel is not configured for this project.
 
-## Windows setup
+`pages-export/` is a static export and is not used by the Flask application. The original source photos in `staticimages/` are excluded; the site uses the curated copies in `static/images/`.
+
+## Run locally on Windows
+
+From the project directory in PowerShell:
 
 ```powershell
-cd "C:\Users\ASUS\OneDrive\Desktop\mk stationary"
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 py -m pip install --upgrade pip
 py -m pip install -r requirements.txt
-Copy-Item .env.example .env
+$secret = py -c "import secrets; print(secrets.token_hex(32))"
+Set-Content -Encoding ascii .env "SECRET_KEY=$secret"
+```
+
+Then start Flask:
+
+```powershell
 py app.py
 ```
 
-Open `http://127.0.0.1:5000`.
+Open `http://127.0.0.1:5000`. Flask loads `.env` automatically through `python-dotenv`. The development server is for local use only; production uses Gunicorn.
 
-Do not open `templates/index.html` directly. Flask must render it because it uses Jinja inheritance and `url_for`.
+Run the smoke tests with:
 
-## Render deployment
+```powershell
+py -m unittest discover -s tests -v
+```
 
-Use these settings:
+There is no frontend build step or database migration.
 
-- **Build command:** `pip install -r requirements.txt`
-- **Start command:** `gunicorn app:app`
-- **Environment variable:** `SECRET_KEY=<a long random value>`
+## Deploy to Render
 
-Do not enable debug mode in production. Render supplies `PORT` automatically.
+1. Create an empty repository on GitHub, then push this project from PowerShell:
 
-The application provides `GET /health` for deployment health checks.
+   ```powershell
+   git init
+   git add .
+   git commit -m "Prepare MK Stationary for deployment"
+   git branch -M main
+   git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+   git push -u origin main
+   ```
 
-Deploy the `templates/` and `static/` directories with the Flask files. The original source-photo folder `staticimages/` is intentionally ignored; the website uses the curated copies under `static/images/`.
+   Do not commit `.env`; it is excluded by `.gitignore`.
+2. In Render, choose **New → Blueprint**, connect the GitHub repository, and confirm the `render.yaml` service configuration.
+3. Render installs `requirements.txt`, starts the app with Gunicorn, generates `SECRET_KEY`, and checks `/health`.
+4. Wait for the deploy to finish, then open the Render-provided `*.onrender.com` URL. Check the service logs if the deploy fails.
+5. To use a custom domain, add it in the Render service settings and configure the DNS records Render provides. A “Server Not Found” error for a custom domain is usually a DNS/domain configuration issue, not an application route error.
+
+The Render Blueprint uses the free plan, which may sleep when idle. Choose a paid plan in Render if the site needs always-on service.
+
+### Environment variables
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `SECRET_KEY` | Yes in production | Flask signing key. Render generates it from `render.yaml`; use a unique random value locally. |
+| `PORT` | Supplied by Render | HTTP port used by the hosting platform. Local default is `5000`. |
+
+Do not add database variables unless a database integration is implemented. Do not expose secrets in frontend code or commit them to GitHub.
+
+## Troubleshooting
+
+- **HTTP 500:** Check Render's service logs for the Python traceback. Confirm the deploy includes `app.py`, `templates/`, and `static/`, and that the build command completed.
+- **Server Not Found:** Confirm the Render service is deployed and use its current service URL. For a custom domain, verify DNS records and wait for DNS propagation.
+- **Health check:** Open `/health`; a healthy app returns `{"status":"ok"}`.
